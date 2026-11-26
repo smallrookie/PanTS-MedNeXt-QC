@@ -7,6 +7,8 @@ name = "pants-report-qc"
 version = "0.1.0"
 description = "Pancreatic CT report quality control with tool cards and bounded evidence acquisition."
 readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 requires-python = ">=3.10"
 dynamic = ["dependencies"]
 
