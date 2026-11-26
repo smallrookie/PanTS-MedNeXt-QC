@@ -1,0 +1,23 @@
+# Python and build output
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local configuration and runtime artifacts
+.env
+outputs/
+.cache/
+.DS_Store
+
+# Local data and model weights
+data/reports/*.xlsx
+data/nnunet/
+models/MedNeXtLK3/fold_all/*.pth
+models/MedNeXtLK3/fold_all/*.pkl

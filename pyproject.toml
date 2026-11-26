@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pants-report-qc"
+version = "0.1.0"
+description = "Pancreatic CT report quality control with tool cards and bounded evidence acquisition."
+readme = "README.md"
+requires-python = ">=3.10"
+dynamic = ["dependencies"]
+
+[project.scripts]
+pants-qc = "pants_qc.pipeline.run:main"
+pants-qc-evaluate = "pants_qc.evaluation.evaluate:main"
+pants-qc-ablate = "pants_qc.evaluation.ablate:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["pants_qc*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+"pants_qc.evaluation" = ["benchmark.json"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[project.optional-dependencies]
+dev = ["black>=25.1.0", "isort>=6.0.1"]
+
+[tool.black]
+line-length = 88
+target-version = ["py310"]
+
+[tool.isort]
+profile = "black"

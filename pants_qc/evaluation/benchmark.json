@@ -1,0 +1,58 @@
+[
+  {
+    "id": "equivalent_units",
+    "error_type": "control",
+    "findings": "A solitary pancreatic head lesion measures 2.4 x 1.4 cm.",
+    "impression": "A solitary pancreatic head mass measures 24 x 14 mm.",
+    "expected_status": "consistent"
+  },
+  {
+    "id": "presence_contradiction",
+    "error_type": "presence",
+    "findings": "A solitary pancreatic head lesion is present.",
+    "impression": "No pancreatic lesion is present.",
+    "expected_status": "inconsistent"
+  },
+  {
+    "id": "negative_control",
+    "error_type": "control",
+    "findings": "No pancreatic lesion is present.",
+    "impression": "No pancreatic lesion is present.",
+    "expected_status": "consistent"
+  },
+  {
+    "id": "location_contradiction",
+    "error_type": "location",
+    "findings": "The solitary pancreatic lesion is located in the pancreatic head.",
+    "impression": "The solitary pancreatic lesion is located in the pancreatic tail.",
+    "expected_status": "inconsistent"
+  },
+  {
+    "id": "count_contradiction",
+    "error_type": "count",
+    "findings": "Exactly two pancreatic lesions are present.",
+    "impression": "Exactly one pancreatic lesion is present.",
+    "expected_status": "inconsistent"
+  },
+  {
+    "id": "size_contradiction_same_definition",
+    "error_type": "size",
+    "findings": "A solitary pancreatic head lesion measures 2.4 cm. Measurement definition: axial longest diameter.",
+    "impression": "A solitary pancreatic head lesion measures 3.4 cm. Measurement definition: axial longest diameter.",
+    "expected_status": "inconsistent"
+  },
+  {
+    "id": "lesion_omitted_from_impression",
+    "error_type": "omission",
+    "findings": "A solitary pancreatic head lesion is present.",
+    "impression": "Normal spleen size.",
+    "expected_status": "needs_review"
+  },
+  {
+    "id": "incompatible_measurements",
+    "error_type": "definition",
+    "findings": "A solitary pancreatic head lesion measures 2.4 cm. Measurement definition: axial longest diameter.",
+    "impression": "A solitary pancreatic head lesion measures 3.4 cm. Measurement definition: three-dimensional longest diameter.",
+    "expected_status": "needs_review"
+  }
+]
