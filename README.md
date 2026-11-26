@@ -10,7 +10,7 @@ Evaluating the segmentation model on CT datasets requires only the first three s
 
 | Component                    | Section / path                                                 | Summary                                                                                                                                                                                                           |
 | ---------------------------- | -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Model checkpoint             | [`models/MedNeXtLK3/`](#model-checkpoint)                     | `fold_all/checkpoint_best.pth`, `dataset.json`, and `plans.json`                                                                                                                                            |
+| Model checkpoint             | [`models/MedNeXtLK3/`](#model-checkpoint)                     | `dataset.json`, `plans.json`, and `fold_all/summary_sens_spec.json` in repo; `.pth` weights hosted on [Google Drive](https://drive.google.com/drive/folders/1nj_-RlyhrpyjoaXmOmBAckYWQOqFYYnI)                                                |
 | Testing script & inference   | [Testing and inference](#testing-and-inference)                 | `scripts/evaluate_pants.sh` or direct `nnUNetv2_predict_from_modelfolder` on any NIfTI CT directory (`<case-id>_0000.nii.gz`)                                                                               |
 | In-distribution test results | [In-distribution test results](#in-distribution-test-results)   | Official 901-case PanTS test set: **85.4%** P-Sen, **76.2%** T-Sen, **90.0%** Spe, **0.909** AUC, **53.8%** DSC; full JSON in `models/MedNeXtLK3/fold_all/summary_sens_spec.json` |
 | Training & data preparation  | [Training and data preparation](#training-and-data-preparation) | End-to-end dataset conversion, preprocessing, and training (`scripts/convert_to_nnunet.py`, `scripts/preprocess_pants.sh`, `scripts/train_pants.sh`)                                                        |
@@ -22,14 +22,24 @@ Evaluating the segmentation model on CT datasets requires only the first three s
 
 MedNeXt-L-K3 was trained from scratch on the full PanTS training split (9,000 cases in `ImageTr`, `fold_all`) with `nnUNetTrainerMedNeXtLK3`, PanCrop sampling, and the nnU-Net `3d_fullres` configuration at 1 mm isotropic spacing (patch size `112 × 128 × 160`, 4-GPU DDP, 1,000 epochs). The model predicts 28 anatomical and lesion labels on abdominal CT, where label `28` denotes `pancreatic_lesion` and labels `{17, 18, 19, 20, 21, 28}` form the composite `pancreas` region.
 
-Inference loads configuration and weights (`checkpoint_best.pth`) from the following layout:
+### Download weights from Google Drive
+
+Download the trained `.pth` checkpoints from the [PanTS-MedNeXt-QC Google Drive folder](https://drive.google.com/drive/folders/1nj_-RlyhrpyjoaXmOmBAckYWQOqFYYnI):
+
+| File | Size | Description | Download |
+| --- | ---: | --- | --- |
+| `checkpoint_best.pth` | 473.7 MB | Best validation checkpoint (used for all reported evaluation and Report QC) | [Google Drive](https://drive.google.com/file/d/1_wNQYCjMxN_rejP3KPKpesnpre4dvTyX/view?usp=drivesdk) |
+| `checkpoint_final.pth` | 473.7 MB | Final epoch checkpoint | [Google Drive](https://drive.google.com/file/d/1VRXUUorqAaFC38-jYwgcDkjmpdicr_PG/view?usp=drivesdk) |
+
+Download `checkpoint_best.pth` (and optionally `checkpoint_final.pth`) into `models/MedNeXtLK3/fold_all/` so the directory matches the layout below:
 
 ```text
 models/MedNeXtLK3/
 ├── dataset.json
 ├── plans.json
 └── fold_all/
-    ├── checkpoint_best.pth        # Evaluated checkpoint used for inference
+    ├── checkpoint_best.pth        # Download from Google Drive (used for inference)
+    ├── checkpoint_final.pth       # Optional final checkpoint from Google Drive
     └── summary_sens_spec.json     # Archived in-distribution test results (901 cases)
 ```
 
