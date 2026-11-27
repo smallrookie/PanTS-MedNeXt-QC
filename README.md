@@ -8,13 +8,13 @@ Radiology reports in clinical workflows and large-scale CT-report datasets are s
 
 Evaluating the segmentation model on CT datasets requires only the first three sections below and the segmentation environment.
 
-| Component                    | Section / path                                                 | Summary                                                                                                                                                                                                           |
-| ---------------------------- | -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Model checkpoint             | [`models/MedNeXtLK3/`](#model-checkpoint)                     | `dataset.json`, `plans.json`, and `fold_all/summary_sens_spec.json` in repo; `.pth` weights hosted on [Google Drive](https://drive.google.com/drive/folders/1nj_-RlyhrpyjoaXmOmBAckYWQOqFYYnI)                                                |
-| Testing script & inference   | [Testing and inference](#testing-and-inference)                 | `scripts/evaluate_pants.sh` or direct `nnUNetv2_predict_from_modelfolder` on any NIfTI CT directory (`<case-id>_0000.nii.gz`)                                                                               |
-| In-distribution test results | [In-distribution test results](#in-distribution-test-results)   | Official 901-case PanTS test set: **85.4%** P-Sen, **76.2%** T-Sen, **90.0%** Spe, **0.909** AUC, **53.8%** DSC; full JSON in `models/MedNeXtLK3/fold_all/summary_sens_spec.json` |
-| Training & data preparation  | [Training and data preparation](#training-and-data-preparation) | End-to-end dataset conversion, preprocessing, and training (`scripts/convert_to_nnunet.py`, `scripts/preprocess_pants.sh`, `scripts/train_pants.sh`)                                                        |
-| Report QC                    | [Report QC application](#report-qc-application)                 | Image-grounded radiology report QC and [ImageTe evaluation](#report-qc-evaluation-on-imagete)                                                                                                                      |
+| Component                    | Section / path                                                  | Summary                                                                                                                                                                                                           |
+| :--------------------------- | :-------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Model checkpoint             | [`models/MedNeXtLK3/`](#model-checkpoint)                       | `dataset.json`, `plans.json`, and `fold_all/summary_sens_spec.json` in repo; `.pth` weights hosted on [Google Drive](https://drive.google.com/drive/folders/1nj_-RlyhrpyjoaXmOmBAckYWQOqFYYnI)                    |
+| Testing script & inference   | [Testing and inference](#testing-and-inference)                 | `scripts/evaluate_pants.sh` or direct `nnUNetv2_predict_from_modelfolder` on any NIfTI CT directory (`<case-id>_0000.nii.gz`)                                                                                     |
+| In-distribution test results | [In-distribution test results](#in-distribution-test-results)   | Official 901-case PanTS test set: **85.4%** P-Sen, **76.2%** T-Sen, **90.0%** Spe, **0.909** AUC, **53.8%** DSC; full JSON in `models/MedNeXtLK3/fold_all/summary_sens_spec.json`                                 |
+| Training & data preparation  | [Training and data preparation](#training-and-data-preparation) | End-to-end dataset conversion, preprocessing, and training (`scripts/convert_to_nnunet.py`, `scripts/preprocess_pants.sh`, `scripts/train_pants.sh`)                                                              |
+| Report QC                    | [Report QC application](#report-qc-application)                 | Image-grounded radiology report QC and [ImageTe evaluation](#report-qc-evaluation-on-imagete)                                                                                                                     |
 
 ---
 
@@ -26,10 +26,10 @@ MedNeXt-L-K3 was trained from scratch on the full PanTS training split (9,000 ca
 
 Download the trained `.pth` checkpoints from the [PanTS-MedNeXt-QC Google Drive folder](https://drive.google.com/drive/folders/1nj_-RlyhrpyjoaXmOmBAckYWQOqFYYnI):
 
-| File | Size | Description | Download |
-| --- | ---: | --- | --- |
-| `checkpoint_best.pth` | 473.7 MB | Best validation checkpoint (used for all reported evaluation and Report QC) | [Google Drive](https://drive.google.com/file/d/1_wNQYCjMxN_rejP3KPKpesnpre4dvTyX/view?usp=drivesdk) |
-| `checkpoint_final.pth` | 473.7 MB | Final epoch checkpoint | [Google Drive](https://drive.google.com/file/d/1VRXUUorqAaFC38-jYwgcDkjmpdicr_PG/view?usp=drivesdk) |
+| File                   |     Size | Description                                                                 | Download                                                                                                    |
+| :--------------------- | -------: | :-------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------: |
+| `checkpoint_best.pth`  | 473.7 MB | Best validation checkpoint (used for all reported evaluation and Report QC) | [Google Drive](https://drive.google.com/file/d/1_wNQYCjMxN_rejP3KPKpesnpre4dvTyX/view?usp=drivesdk)         |
+| `checkpoint_final.pth` | 473.7 MB | Final epoch checkpoint                                                      | [Google Drive](https://drive.google.com/file/d/1VRXUUorqAaFC38-jYwgcDkjmpdicr_PG/view?usp=drivesdk)         |
 
 Download `checkpoint_best.pth` (and optionally `checkpoint_final.pth`) into `models/MedNeXtLK3/fold_all/` so the directory matches the layout below:
 
@@ -113,14 +113,14 @@ The official PanTS in-distribution test set (`ImageTe`) [3] contains 901 cases (
 
 **Table 1.** Pancreatic lesion detection and segmentation on the official PanTS in-distribution test set (*n* = 901). Bold marks the best result for each metric.
 
-| Model        |           P-Sen |           T-Sen |             Spe |             AUC |             DSC |
-| ------------ | --------------: | --------------: | --------------: | --------------: | --------------: |
-| nnU-Net      |           83.4% |           76.2% |           90.1% |           0.902 |           50.9% |
-| MedFormer    |           80.8% |           75.2% |           90.0% | **0.924** |           52.9% |
-| R-Super<sup>★</sup> |           80.1% | **80.1%** | **93.2%** |           0.903 |           53.4% |
-| MedNeXt-L-K3 | **85.4%** |           76.2% |           90.0% |           0.909 | **53.8%** |
+| Model               |   P-Sen   |   T-Sen   |    Spe    |    AUC    |    DSC    |
+| :------------------ | :-------: | :-------: | :-------: | :-------: | :-------: |
+| nnU-Net             |   83.4%   |   76.2%   |   90.1%   |   0.902   |   50.9%   |
+| MedFormer           |   80.8%   |   75.2%   |   90.0%   | **0.924** |   52.9%   |
+| R-Super<sup>★</sup> |   80.1%   | **80.1%** | **93.2%** |   0.903   |   53.4%   |
+| MedNeXt-L-K3        | **85.4%** |   76.2%   |   90.0%   |   0.909   | **53.8%** |
 
-P-Sen is patient-level sensitivity, T-Sen is tumor-level sensitivity, and Spe is patient-level specificity. AUC is the area under the P-Sen–Spe curve, and DSC is the mean Dice similarity coefficient across lesion-positive cases. R-Super<sup>★</sup> used 1.8K additional pancreatic lesion reports during training.
+*Note.* P-Sen is patient-level sensitivity, T-Sen is tumor-level sensitivity, and Spe is patient-level specificity. AUC is the area under the P-Sen–Spe curve, and DSC is the mean Dice similarity coefficient across lesion-positive cases. R-Super<sup>★</sup> used 1.8K additional pancreatic lesion reports during training.
 
 Among the models in Table 1, MedNeXt-L-K3 achieved the highest patient-level sensitivity (85.4% at 90.0% specificity) and highest mean pancreatic lesion DSC (53.8%), with an AUC of 0.909 and tumor-level sensitivity of 76.2% (composite pancreas region mean DSC: 88.4%).
 
@@ -189,10 +189,10 @@ The server starts in `QWEN_MODE=instruct` by default. Start it with `QWEN_MODE=t
 
 **Table 2.** Sampling parameters for each serving mode.
 
-| Mode         | `temperature` | `top_p` | `top_k` | `min_p` | `presence_penalty` | `repetition_penalty` |
-| ------------ | --------------: | --------: | --------: | --------: | -------------------: | ---------------------: |
-| `thinking` |             1.0 |      0.95 |        20 |       0.0 |                  0.0 |                    1.0 |
-| `instruct` |             0.7 |      0.80 |        20 |       0.0 |                  1.5 |                    1.0 |
+| Mode       | `temperature` | `top_p` | `top_k` | `min_p` | `presence_penalty` | `repetition_penalty` |
+| :--------- | :-----------: | :-----: | :-----: | :-----: | :----------------: | :------------------: |
+| `thinking` |      1.0      |  0.95   |   20    |   0.0   |        0.0         |         1.0          |
+| `instruct` |      0.7      |  0.80   |   20    |   0.0   |        1.5         |         1.0          |
 
 The QC client uses the server's Qwen3.8 profile by default. Set `PANTS_QC_QWEN_MODE` to `instruct` or `thinking` in the application environment to send that mode's sampling settings and `enable_thinking` with each request. When the client selects `thinking`, it also sends `reasoning_effort=medium` and doubles `max_tokens` to accommodate reasoning tokens. Both profiles are defined in `pants_qc/llm/qwen38_serving.py`.
 
@@ -204,16 +204,16 @@ The CLI derives the case ID from the CT filename by stripping the NIfTI extensio
 
 **Table 3.** Command-line options.
 
-| Option                 | Default or purpose                                                                         |
-| ---------------------- | ------------------------------------------------------------------------------------------ |
-| `--metadata`         | `data/reports/metadata.xlsx`                                                             |
-| `--sheet`            | `PanTS_metadata`                                                                         |
-| `--output-dir`       | `outputs/qc/<case-id>/`                                                                  |
-| `--llm-engine`       | `vllm-Qwen/Qwen3.8-27B`. See `.env.template` for OpenAI and Forge credential settings. |
-| `--gpu-id`           | Physical GPU ID for segmentation (default `4`)                                           |
-| `--seg-timeout`      | Segmentation timeout (default `3600` seconds)                                            |
-| `--follow-up-budget` | Maximum rounds of additional evidence (default `1`, `0` for the initial evidence pass) |
-| `--policy`           | Optional JSON file mapping report slice numbers to CT indices                              |
+| Option               | Default                      | Description                                                           |
+| :------------------- | :--------------------------- | :-------------------------------------------------------------------- |
+| `--metadata`         | `data/reports/metadata.xlsx` | Path to the PanTS report workbook                                     |
+| `--sheet`            | `PanTS_metadata`             | Worksheet name in the report workbook                                 |
+| `--output-dir`       | `outputs/qc/<case-id>/`      | Output directory for case results and artifacts                       |
+| `--llm-engine`       | `vllm-Qwen/Qwen3.8-27B`      | LLM engine (see `.env.template` for OpenAI and Forge settings)        |
+| `--gpu-id`           | `4`                          | Physical GPU ID for segmentation                                      |
+| `--seg-timeout`      | `3600`                       | Segmentation timeout in seconds                                       |
+| `--follow-up-budget` | `1`                          | Maximum rounds of additional evidence (`0` for the initial pass only) |
+| `--policy`           | `None`                       | Optional JSON file mapping report slice numbers to CT indices         |
 
 For installations outside the workspace, set `PANTS_QC_ROOT` to the directory containing `data/`, `models/`, and `third_party/`. Tools resolve relative paths from that directory, while the CLI resolves relative input paths and explicit output paths from the current working directory.
 
@@ -290,10 +290,10 @@ The ImageTe evaluation used Qwen3.8-27B on vLLM, MedNeXt-L-K3 for segmentation, 
 
 **Table 4.** Cohort summary.
 
-| Item            |                                                          Value |
-| --------------- | -------------------------------------------------------------: |
-| Completed cases |         900 of 901 (report unavailable for `PanTS_00009901`) |
-| Report labels   |                   737 negative, 148 positive, 15 indeterminate |
+| Item            | Value                                                    |
+| :-------------- | :------------------------------------------------------- |
+| Completed cases | 900 of 901 (report unavailable for `PanTS_00009901`)     |
+| Report labels   | 737 negative, 148 positive, 15 indeterminate             |
 | Verdicts        | 606 `consistent`, 294 `needs_review`, 0 `not_assessable` |
 
 #### Report-CT linkage
@@ -302,14 +302,14 @@ The batch QC run paired each report *n* with CT *n* (same-ID pairing, e.g., repo
 
 **Table 5.** Agreement between LLM-extracted report claims and CT measurements or labels under same-ID and shifted pairing.
 
-| Measure                                                |     Same-ID (report *n*, CT *n*) | Shifted (report *n*, CT *n* + 1) |
-| ------------------------------------------------------ | -------------------------------: | -------------------------------: |
-| Positive reports paired with a tumor-positive CT       | 26/148 (17.6%, 95% CI 12.3–24.5) |         148/148 (100%, 97.5–100) |
-| Report label disagrees with CT tumor status            |       246/885 (27.8%, 24.9–30.8) |            2/885 (0.2%, 0.1–0.8) |
-| Organ volume MAE (2,794 paired measurements)           |                        154.16 mL |                         12.64 mL |
-| Organ mean attenuation MAE (2,981 paired measurements) |                         42.40 HU |                          3.59 HU |
+| Measure                                                | Same-ID (report *n*, CT *n*) | Shifted (report *n*, CT *n* + 1) |
+| :----------------------------------------------------- | ---------------------------: | -------------------------------: |
+| Positive reports paired with a tumor-positive CT       |    26/148 (17.6%, 12.3–24.5) |         148/148 (100%, 97.5–100) |
+| Report label disagrees with CT tumor status            |   246/885 (27.8%, 24.9–30.8) |            2/885 (0.2%, 0.1–0.8) |
+| Organ volume MAE (2,794 paired measurements)           |                    154.16 mL |                         12.64 mL |
+| Organ mean attenuation MAE (2,981 paired measurements) |                     42.40 HU |                          3.59 HU |
 
-Report labels and organ values were extracted from report text by Qwen3.8-27B. CT tumor status is taken from the workbook `tumor?` field, and CT organ volume and mean attenuation are measured from MedNeXt-L-K3 masks. MAE is mean absolute error.
+*Note.* Parentheses report percentages and 95% Wilson CIs. Report labels and organ values were extracted from report text by Qwen3.8-27B. CT tumor status is taken from the workbook `tumor?` field, and CT organ volume and mean attenuation are measured from MedNeXt-L-K3 masks. MAE is mean absolute error.
 
 #### Presence alerts on same-ID pairs
 
@@ -317,12 +317,12 @@ Among 885 scorable same-ID pairs, reference labels identified 124 missed-tumor e
 
 **Table 6.** Presence alert performance on same-ID pairs (*n* = 885).
 
-| Alert            |  TP | FP | FN | Precision (95% CI) |    Recall (95% CI) |
-| ---------------- | --: | -: | -: | -----------------: | -----------------: |
-| Missed tumor     | 106 | 62 | 18 | 63.1% (55.6–70.0) | 85.5% (78.2–90.6) |
-| Overcalled tumor | 112 |  4 | 10 | 96.6% (91.5–98.7) | 91.8% (85.6–95.5) |
+| Alert            |  TP |  FP |  FN | Precision (95% CI) |   Recall (95% CI) |
+| :--------------- | --: | --: | --: | -----------------: | ----------------: |
+| Missed tumor     | 106 |  62 |  18 |  63.1% (55.6–70.0) | 85.5% (78.2–90.6) |
+| Overcalled tumor | 112 |   4 |  10 |  96.6% (91.5–98.7) | 91.8% (85.6–95.5) |
 
-TP, FP, and FN denote true positives, false positives, and false negatives, respectively.
+*Note.* TP, FP, and FN denote true positives, false positives, and false negatives, respectively.
 
 #### Linkage analysis using presence and attenuation
 
@@ -332,11 +332,13 @@ The linkage analysis also scored organ attenuation as the per-CT median absolute
 
 **Table 7.** Pairs flagged by presence and attenuation rules (*n* = 745).
 
-| Rule                                 |                  Same-ID pairs |          Shifted pairs |
-| ------------------------------------ | -----------------------------: | ---------------------: |
-| Pancreatic lesion presence disagrees | 238 (31.9%, 95% CI 28.7–35.4) |  81 (10.9%, 8.8–13.3) |
-| Attenuation score ≥ 10 HU           |        683 (91.7%, 89.5–93.5) |    11 (1.5%, 0.8–2.6) |
-| Either rule                          |        696 (93.4%, 91.4–95.0) | 92 (12.3%, 10.2–14.9) |
+| Rule                                 |          Same-ID pairs |         Shifted pairs |
+| :----------------------------------- | ---------------------: | --------------------: |
+| Pancreatic lesion presence disagrees | 238 (31.9%, 28.7–35.4) |  81 (10.9%, 8.8–13.3) |
+| Attenuation score ≥ 10 HU            | 683 (91.7%, 89.5–93.5) |    11 (1.5%, 0.8–2.6) |
+| Either rule                          | 696 (93.4%, 91.4–95.0) | 92 (12.3%, 10.2–14.9) |
+
+*Note.* Values are counts with percentages and 95% Wilson CIs in parentheses.
 
 #### Error attribution
 
@@ -346,8 +348,8 @@ Upstream segmentation errors accounted for nearly all presence-alert errors. Seg
 
 ## Project layout
 
-| Path                          | Contents                                                                                            |
-| ----------------------------- | --------------------------------------------------------------------------------------------------- |
+| Path                        | Contents                                                                                            |
+| :-------------------------- | :-------------------------------------------------------------------------------------------------- |
 | `models/MedNeXtLK3/`        | Trained MedNeXt-L-K3 checkpoint, nnU-Net configuration, and official in-distribution test results   |
 | `third_party/nnunet_pants/` | Bundled nnU-Net source with PanTS trainer and evaluation scripts                                    |
 | `scripts/`                  | Dataset conversion, preprocessing, training, inference/evaluation, metric summary, and vLLM scripts |
