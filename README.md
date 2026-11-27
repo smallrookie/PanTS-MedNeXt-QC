@@ -2,7 +2,7 @@
 
 This repository provides a **MedNeXt-L-K3** [1] segmentation model trained with nnU-Net [2] on the PanTS dataset [3], including the trained model checkpoint, standalone inference and evaluation scripts, official PanTS in-distribution test results, and training scripts.
 
-In addition to pancreatic lesion and multi-organ segmentation, this repository includes **Report Quality Control (QC)**, a downstream clinical application built on the same MedNeXt-L-K3 checkpoint that checks radiology report claims against CT-derived organ and lesion measurements and generates visual CT previews for human review. Pairing Findings and Impression sections from the PanTS metadata workbook with CTs by case ID across `ImageTe`, Report QC reveals a one-case offset in which report *n* describes CT *n* + 1, matching the offset reported for IDs 2294–8999 in [PanTS issue #16](https://github.com/MrGiovanni/PanTS/issues/16). See [Results on ImageTe](#results-on-imagete) for the quantified effect on tumor presence, organ volume, and attenuation.
+Radiology reports in clinical workflows and large-scale CT-report datasets are susceptible to discrepancies with the underlying imaging, including missed or overcalled pancreatic lesions, inconsistent organ or lesion measurements, and report-CT mispairing. To address these discrepancies, we developed **Report QC**, an image-grounded auditing pipeline built on the same MedNeXt-L-K3 checkpoint for automated radiology report quality control. It verifies Findings and Impression claims against CT-derived organ and lesion measurements and generates visual CT previews for human review. Evaluated across PanTS `ImageTe` by pairing workbook reports with CTs by case ID, Report QC uncovers a one-case offset in which report *n* describes CT *n* + 1 (IDs 9001–9900), matching the offset reported for IDs 2294–8999 in [PanTS issue #16](https://github.com/MrGiovanni/PanTS/issues/16); see [Results on ImageTe](#results-on-imagete) for the quantified effect on tumor presence, organ volume, and attenuation.
 
 ## Overview
 
@@ -117,10 +117,10 @@ The official PanTS in-distribution test set (`ImageTe`) [3] contains 901 cases (
 | ------------ | --------------: | --------------: | --------------: | --------------: | --------------: |
 | nnU-Net      |           83.4% |           76.2% |           90.1% |           0.902 |           50.9% |
 | MedFormer    |           80.8% |           75.2% |           90.0% | **0.924** |           52.9% |
-| R-Super★    |           80.1% | **80.1%** | **93.2%** |           0.903 |           53.4% |
+| R-Super<sup>★</sup> |           80.1% | **80.1%** | **93.2%** |           0.903 |           53.4% |
 | MedNeXt-L-K3 | **85.4%** |           76.2% |           90.0% |           0.909 | **53.8%** |
 
-P-Sen is patient-level sensitivity, T-Sen is tumor-level sensitivity, and Spe is patient-level specificity. AUC is the area under the P-Sen–Spe curve, and DSC is the mean Dice similarity coefficient across lesion-positive cases. R-Super★ used 1.8K additional pancreatic lesion reports during training.
+P-Sen is patient-level sensitivity, T-Sen is tumor-level sensitivity, and Spe is patient-level specificity. AUC is the area under the P-Sen–Spe curve, and DSC is the mean Dice similarity coefficient across lesion-positive cases. R-Super<sup>★</sup> used 1.8K additional pancreatic lesion reports during training.
 
 Among the models in Table 1, MedNeXt-L-K3 achieved the highest patient-level sensitivity (85.4% at 90.0% specificity) and highest mean pancreatic lesion DSC (53.8%), with an AUC of 0.909 and tumor-level sensitivity of 76.2% (composite pancreas region mean DSC: 88.4%).
 
