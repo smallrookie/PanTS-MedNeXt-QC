@@ -15,6 +15,7 @@ htmlcov/
 outputs/
 .cache/
 .DS_Store
+research_proposal/
 
 # Local data and model weights
 data/reports/*.xlsx
